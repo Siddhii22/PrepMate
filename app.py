@@ -1,5 +1,6 @@
 import streamlit as st
 from dotenv import load_dotenv
+from utils.chatbot import get_llm
 
 from utils.pdf_reader import extract_pdf_text
 from utils.text_splitter import split_text
@@ -55,16 +56,35 @@ if uploaded_resume is not None:
     query = st.text_input("Ask something about your resume")
 
     if query:
-
         results = retrieve_chunks(vector_store, query)
 
-        st.subheader("Retrieved Chunks")
+        context = ""
 
-        for i, doc in enumerate(results):
-            st.write(f"Result {i+1}")
-            st.write(doc.page_content)
-            st.write("-------------------------------------")
+        for doc in results:
+            context += doc.page_content + "\n\n"
 
+        llm = get_llm()
+
+        response = llm.invoke(
+            f"""
+        Answer the user's question using ONLY the resume information below.
+
+        Resume:
+        {context}
+
+        Question:
+        {query}
+        """
+        )
+
+        st.subheader("AI Answer")
+
+        if isinstance(response.content, list):
+            st.write(response.content[0]["text"])
+        else:
+            st.write(response.content)
+
+        
 
 # ===========================
 # Job Description Processing
