@@ -1,0 +1,468 @@
+/* ==========================================================
+   PREPMATE UI v2
+========================================================== */
+
+:root{
+
+    --bg:#09090c;
+
+    --header:#0d0d15;
+
+    --card:#16161d;
+
+    --border:#18181f;
+
+    --primary:#7458b9;
+    --primary-hover:#594197;
+
+    --text:#F4F4F6;
+    --muted:#9C9CB0;
+
+    --success:#1B2A22;
+
+    --shadow:0 8px 25px rgba(0,0,0,.4);
+
+    --radius:18px;
+
+}
+
+
+/* ==========================================================
+   STREAMLIT HEADER
+========================================================== */
+
+[data-testid="stHeader"]{
+
+    background:transparent;
+
+    border:none;
+
+}
+
+[data-testid="stToolbar"]{
+
+    right:1rem;
+
+}
+
+.block-container{
+
+    max-width:1250px;
+
+    padding-top:2rem;
+
+    padding-bottom:2rem;
+
+    padding-left:2rem;
+
+    padding-right:2rem;
+
+}
+
+
+/* ==========================================================
+   PAGE
+========================================================== */
+
+.stApp{
+
+    background:var(--bg);
+
+    color:var(--text);
+
+}
+
+
+/* ==========================================================
+   HERO
+========================================================== */
+
+.hero-title{
+
+    font-size:48px;
+
+    font-weight:800;
+
+    text-align:center;
+
+    color:var(--text);
+
+    margin-top:.5rem;
+
+    letter-spacing:-1px;
+
+    margin-bottom:6px;
+
+}
+
+.hero-subtitle{
+
+    text-align:center;
+
+    font-size:17px;
+
+    color:var(--muted);
+
+    max-width:720px;
+
+    margin:auto;
+
+    margin-bottom:4px;
+
+}
+
+.hero-tagline{
+
+    text-align:center;
+
+    font-size:14px;
+
+    font-weight:500;
+
+    color:var(--primary);
+
+    letter-spacing:.02em;
+
+    margin-bottom:35px;
+
+}
+
+
+/* ==========================================================
+   SIDEBAR
+========================================================== */
+
+[data-testid="stSidebar"]{
+
+    background:var(--header);
+
+    border-right:1px solid var(--border);
+
+    width:290px;
+
+}
+
+[data-testid="stSidebar"] *{
+
+    color:var(--text);
+
+}
+
+/* ==========================================================
+   TABS
+========================================================== */
+
+.stTabs [role="tab"] {
+    min-height: 60px !important;
+    padding: 0 28px !important;
+}
+
+.stTabs [role="tab"] p {
+    font-size: 18px !important;
+    font-weight: 700 !important;
+    color: var(--muted) !important;
+}
+
+.stTabs [role="tab"][aria-selected="true"] {
+    color: var(--primary) !important;
+    border-bottom: 3px solid var(--primary) !important;
+}
+
+.stTabs [role="tab"][aria-selected="true"] p {
+    color: var(--primary) !important;
+}
+
+
+
+/* ==========================================================
+   SECTION TITLE
+========================================================== */
+
+.section-title{
+
+    font-size:34px;
+
+    font-weight:700;
+
+    color:var(--text);
+
+    margin-bottom:8px;
+
+}
+
+
+/* ==========================================================
+   CARDS
+========================================================== */
+
+.stAlert{
+
+    border-radius:var(--radius);
+
+    border:1px solid var(--border);
+
+    box-shadow:
+
+    0 2px 10px rgba(0,0,0,.05);
+
+}
+
+
+/* ==========================================================
+   BUTTONS
+========================================================== */
+
+.stButton>button{
+
+    width:100%;
+
+    height:46px;
+
+    border:none;
+
+    border-radius:14px;
+
+    background:var(--primary);
+
+    color:white;
+
+    font-size:15px;
+
+    font-weight:600;
+
+    transition:.2s ease;
+
+}
+
+.stButton>button:hover{
+
+    background:var(--primary-hover);
+
+    transform:translateY(-2px);
+
+    box-shadow:0 8px 18px rgba(0,0,0,.12);
+
+}
+
+
+/* ==========================================================
+   INPUTS
+========================================================== */
+
+.stTextInput input,
+.stTextArea textarea,
+.stSelectbox div[data-baseweb="select"]{
+
+    border-radius:12px;
+
+}
+
+
+/* ==========================================================
+   UPLOADERS
+========================================================== */
+
+[data-testid="stFileUploader"]{
+
+    border-radius:16px;
+
+    border:2px dashed var(--border);
+
+    padding:28px;
+
+    background:var(--card);
+
+    margin-bottom:10px;
+
+}
+
+h3{
+
+    margin-bottom:14px;
+
+}
+
+
+/* ==========================================================
+   EXPANDERS
+========================================================== */
+
+.streamlit-expanderHeader{
+
+    font-weight:600;
+
+}
+
+
+/* ==========================================================
+   CHAT
+========================================================== */
+
+[data-testid="stChatMessage"]{
+
+    border-radius:16px;
+
+    border:1px solid var(--border);
+
+}
+
+
+/* ==========================================================
+   DOWNLOAD BUTTON
+========================================================== */
+
+.stDownloadButton button{
+
+    border-radius:12px;
+
+}
+
+
+/* ==========================================================
+   FOOTER
+========================================================== */
+
+.footer{
+
+    text-align:center;
+
+    color:var(--muted);
+
+    padding:25px 0;
+
+    font-size:14px;
+
+}
+
+
+/* ==========================================================
+   QUESTION CARD
+========================================================== */
+
+.question-card{
+
+    background:var(--card);
+
+    border:1px solid var(--border);
+
+    border-radius:18px;
+
+    padding:26px;
+
+    line-height:1.7;
+
+    box-shadow:var(--shadow);
+
+    margin-bottom:20px;
+
+    transition:.2s ease;
+
+}
+
+.question-card:hover{
+
+    transform:translateY(-2px);
+
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+
+}
+
+
+/* ==========================================================
+   MISC POLISH
+========================================================== */
+
+hr{
+
+    border:none;
+
+    border-top:1px solid var(--border);
+
+}
+
+.stSpinner{
+
+    color:var(--primary);
+
+}
+
+.stMetric{
+
+    border-radius:14px;
+
+}
+
+code{
+
+    border-radius:8px;
+
+}
+
+.stSelectbox{
+
+    margin-bottom:8px;
+
+}
+
+.stSelectbox label{
+
+    font-weight:600;
+
+}
+
+textarea{
+
+    line-height:1.6;
+
+}
+
+
+/* ==========================================================
+   BORDERED CONTAINERS (st.container(border=True))
+========================================================== */
+
+[data-testid="stVerticalBlockBorderWrapper"]{
+
+    border-radius:var(--radius);
+
+}
+
+[data-testid="stVerticalBlockBorderWrapper"] > div{
+
+    border-radius:var(--radius);
+
+    border-color:var(--border) !important;
+
+    background:var(--card);
+
+}
+
+
+/* ==========================================================
+   TARGETED TRANSITIONS
+========================================================== */
+
+button,
+.question-card,
+.stAlert{
+
+    transition:.25s ease;
+
+}
+
+
+/* ==========================================================
+   ACTIVE TAB INDICATOR
+========================================================== */
+
+.stTabs [role="tab"]{
+
+    border-bottom:2px solid transparent;
+
+}
+
+.stTabs [aria-selected="true"]{
+
+    border-bottom:2px solid var(--primary);
+
+}
