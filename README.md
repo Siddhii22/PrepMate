@@ -66,3 +66,38 @@ Resume + Job Description
           |
           v
    Performance Report
+
+
+## Tech Stack
+
+- **Python**
+- **Streamlit**
+- **LangChain**
+- **Google Gemini**
+- **FAISS**
+- **RAG**
+- **Embeddings**
+- **PDF Parsing**
+
+## Project Structure
+
+```text
+PrepMate/
+│
+├── assets/
+│   └── styles.css
+│
+├── utils/
+│   ├── answer_evaluator.py
+│   ├── chatbot.py
+│   ├── interview_generator.py
+│   ├── jd_matcher.py
+│   ├── pdf_reader.py
+│   ├── report_generator.py
+│   ├── retriever.py
+│   ├── text_splitter.py
+│   └── vector_store.py
+│
+├── app.py
+├── requirements.txt
+└── README.md
