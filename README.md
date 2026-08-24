@@ -2,102 +2,103 @@
 
 ### AI Resume Analysis & Mock Interview Platform
 
-PrepMate is an AI-powered interview preparation platform that analyzes a candidate's **resume and target job description (JD)** to identify skill gaps and generate personalized interview practice.
+PrepMate is an AI-powered interview preparation platform that analyzes a candidate's **resume and target job description (JD)** to identify relevant skills, highlight skill gaps, and generate personalized mock interviews.
 
-It uses **RAG, LangChain, Gemini, and FAISS** to generate interview content grounded in the candidate's resume and job requirements.
+Instead of asking generic interview questions, PrepMate uses **RAG (Retrieval-Augmented Generation)** with **LangChain, Gemini, and FAISS** to generate interview content grounded in the candidate's actual resume and target role.
 
-## Live Demo
+**🌐 Live Demo:** https://prepmate-3j0n.onrender.com/
 
-[Open PrepMate](https://prepmate-3j0n.onrender.com/)
+> **Note:** Hosted on Render's free tier, so the first request may take 20–30 seconds to load.
 
-## Features
+---
+
+## Why PrepMate?
+
+Most interview preparation platforms generate generic questions. PrepMate uses both the **candidate's resume** and the **target job description** to make interview practice more relevant to the target role.
+
+---
+
+## Key Features
 
 ### Resume & JD Analysis
-- Compares a resume with a target job description.
+- Matches resumes against target job descriptions.
 - Identifies relevant skills and potential skill gaps.
 
 ### Resume-Grounded RAG
 - Extracts content from PDF resumes.
-- Splits resume content into smaller chunks.
-- Generates embeddings and retrieves relevant information using FAISS.
-- Uses retrieved context to provide resume-grounded responses.
+- Performs chunking, embeddings, and semantic retrieval using FAISS.
+- Generates context-aware responses grounded in the candidate's resume.
 
 ### Personalized Mock Interviews
-- Generates **technical, project-based, and behavioral** questions.
-- Uses resume and JD context to make questions relevant to the candidate.
-- Supports configurable interview difficulty and length.
+- Generates technical, project-based, and behavioral questions.
+- Supports adjustable interview difficulty and interview length.
 
-### Answer Evaluation
-- Evaluates candidate answers against expected responses.
-- Provides scores, strengths, improvement areas, and ideal answers.
+### Answer Evaluation & Reports
+- Scores candidate responses.
+- Highlights strengths and improvement areas.
+- Generates downloadable PDF interview reports.
 
-### Performance Reports
-- Summarizes interview performance.
-- Generates downloadable PDF reports.
+---
 
-## How It Works
+## System Architecture
 
 ```text
-Resume + Job Description
-          |
-          v
-      PDF Parsing
-          |
-          v
-      Text Chunking
-          |
-          v
-       Embeddings
-          |
-          v
-     FAISS Retrieval
-          |
-          v
-   Resume / JD Context
-          |
-          v
-    Gemini + LangChain
-          |
-          v
- Personalized Interview
-          |
-          v
-    Answer Evaluation
-          |
-          v
-   Performance Report
+          Resume + Job Description
+                     │
+                     ▼
+                PDF Parsing
+                     │
+                     ▼
+                Text Chunking
+                     │
+                     ▼
+                 Embeddings
+                     │
+                     ▼
+               FAISS Retrieval
+                     │
+                     ▼
+             Resume / JD Context
+                     │
+                     ▼
+             Gemini + LangChain
+                     │
+                     ▼
+          Personalized Interview
+                     │
+                     ▼
+              Answer Evaluation
+                     │
+                     ▼
+             Performance Report
+```
 
+---
 
 ## Tech Stack
 
-- **Python**
-- **Streamlit**
-- **LangChain**
-- **Google Gemini**
-- **FAISS**
-- **RAG**
-- **Embeddings**
-- **PDF Parsing**
+| Category            | Technologies                        |
+| -------------------- | ------------------------------------ |
+| Language            | Python                              |
+| UI                  | Streamlit                           |
+| LLM                 | Google Gemini                       |
+| Framework           | LangChain                           |
+| Vector Store        | FAISS                               |
+| AI Concepts         | RAG, Embeddings, Semantic Retrieval |
+| Document Processing | PDF Parsing                         |
+| Reports             | PDF Generation                      |
 
-## Project Structure
+---
 
-```text
-PrepMate/
-│
-├── assets/
-│   └── styles.css
-│
-├── utils/
-│   ├── answer_evaluator.py
-│   ├── chatbot.py
-│   ├── interview_generator.py
-│   ├── jd_matcher.py
-│   ├── pdf_reader.py
-│   ├── report_generator.py
-│   ├── retriever.py
-│   ├── text_splitter.py
-│   └── vector_store.py
-│
-├── app.py
-├── requirements.txt
-└── README.md
+## Security
+
+API credentials are managed using environment variables and are excluded from the repository via `.gitignore`.
+
+---
+
+## Author
+
+**Siddhi Gupta**
+
+- GitHub: [https://github.com/Siddhii22](https://github.com/Siddhii22)
+- LinkedIn: [https://www.linkedin.com/in/siddhi-gupta-686165329](https://www.linkedin.com/in/siddhi-gupta-686165329)
